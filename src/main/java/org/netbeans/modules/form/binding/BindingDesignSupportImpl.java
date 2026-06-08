@@ -109,10 +109,13 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
     private FormModel formModel;
 
     /** Realizations of bindings among replicated components. */
+    @SuppressWarnings("rawtypes")
     private Map<MetaBinding, List<Binding>> bindingsMap = new HashMap<>();
     /** Realizations of bindings among metacomponents. */
+    @SuppressWarnings("rawtypes")
     private Map<MetaBinding, Binding> modelBindings = new HashMap<>();
     /** Binding to BindingGroup mapping. */
+    @SuppressWarnings("rawtypes")
     private Map<Binding, BindingGroup> bindingToGroup = new HashMap<>();
     /** Binding group for reference instances in metacomponents. */
     private BindingGroup bindingGroup;
@@ -187,6 +190,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return expression;
     }
 
+    @SuppressWarnings("rawtypes")
     private static boolean hasRelativeType(Class clazz, String property) {
         // selectedElement(_...), selectedElements(_...)
         return (("elements".equals(property) || property.startsWith("selectedElement")) // NOI18N
@@ -229,6 +233,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return filtered;
     }
 
+    @SuppressWarnings("rawtypes")
     private List<PropertyDescriptor> getSpecialBindingDescriptors(Class clazz) {
         List<PropertyDescriptor> descs = BeanAdapterFactory.getAdapterPropertyDescriptors(clazz);
         try {
@@ -254,7 +259,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return descs;
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private List<BindingDescriptor>[] getBindingDescriptors(TypeHelper type, BeanDescriptor beanDescriptor, boolean includeReadOnly) {
         Class<?> beanClass = beanDescriptor.getBeanClass();
         List<BindingDescriptor> bindingList = new LinkedList<>();
@@ -376,7 +381,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
      * @return list of <code>BindingDescriptor</code>s describing possible bindings.
      */
     @Override
-    @SuppressWarnings("unchecked") // generic array creation NOI18N
+    @SuppressWarnings({"unchecked", "rawtypes"}) // generic array creation NOI18N
     public List<BindingDescriptor>[] getBindingDescriptors(TypeHelper type) {
         List<BindingDescriptor> typesFromSource = Collections.emptyList();
         Class binarySuperClass = null;
@@ -546,6 +551,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         TypeHelper type = new TypeHelper(typeName, map);
         if (typeName.indexOf('.') != -1) {
             try {
+                @SuppressWarnings("rawtypes")
                 Class clazz = FormUtils.loadClass(typeName, model);
                 type = new TypeHelper(clazz, map);
             } catch (ClassNotFoundException cnfex) {
@@ -575,6 +581,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         } else {
             Type t = null;
             Map<String,TypeHelper> newMap = null;
+            @SuppressWarnings("rawtypes")
             Class clazz = comp.getBeanClass();
             t = clazz;
             if (clazz.getTypeParameters().length == 1) {
@@ -593,6 +600,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return type;
     }
 
+    @SuppressWarnings("rawtypes")
     static TypeHelper determineTypeParameter(final RADComponent comp) {
         FileObject fob = FormEditor.getFormDataObject(comp.getFormModel()).getPrimaryFile();
         JavaSource source = JavaSource.forFileObject(fob);
@@ -767,6 +775,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return pathItems.toArray(new String[pathItems.size()]);
     }
 
+    @SuppressWarnings("rawtypes")
     void establishUpdatedBindings(RADComponent metacomp, boolean recursive,
             Map map, BindingGroup group, boolean inModel) {
         for (MetaBinding bindingDef : collectBindingDefs(metacomp, recursive)) {
@@ -790,6 +799,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         }
     }
 
+    @SuppressWarnings("rawtypes")
     static void establishOneOffBindings(RADComponent metacomp,
             boolean recursive, Map map, BindingGroup group) {
         for (MetaBinding bindingDef : collectBindingDefs(metacomp, recursive)) {
@@ -860,6 +870,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
      * @param group binding group where the binding should be added
      * @param inModel determines whether we are creating binding in the model
      */
+    @SuppressWarnings("rawtypes")
     void addBinding(MetaBinding bindingDef, Object source, Object target,
             BindingGroup group, boolean inModel) {
         if (inModel) {
@@ -923,6 +934,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         buf.append(property);
     }
 
+    @SuppressWarnings("rawtypes")
     private static Property createTargetProperty(MetaBinding bindingDef) {
         String targetPath = actualTargetPath(bindingDef);
         Property property = org.jdesktop.beansbinding.BeanProperty.create(targetPath);
@@ -930,6 +942,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
     }
 
     @Override
+    @SuppressWarnings("rawtypes")
     public String generateBinding(BindingProperty prop, StringBuilder buf, CodeGeneratorContext generator) {
         String variable;
         MetaBinding bindingDef = prop.getValue();
@@ -1091,6 +1104,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return variable;
     }
 
+    @SuppressWarnings("rawtypes")
     private static ELProperty createELProperty(String path) {
         ELProperty property;
         try {
@@ -1167,7 +1181,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         }
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private static Binding createBinding0(MetaBinding bindingDef, Object source, Object target, BindingGroup group) {
         String name = null;
         if (bindingDef.isNameSpecified()) {
@@ -1325,12 +1339,11 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return binding;
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private static Binding createBinding(MetaBinding bindingDef,
                                          Object source, Object target,
                                          BindingGroup group,
                                          Map<Binding,BindingGroup> bindingToGroup) {
-        @SuppressWarnings("unchecked")
         Binding<Object,Object,Object,Object> binding = (Binding<Object,Object,Object,Object>)createBinding0(bindingDef, source, target, group);
         if (bindingDef.isNullValueSpecified()) {
             BindingProperty prop = bindingDef.getTarget().getBindingProperty(bindingDef.getTargetPath());
@@ -1401,6 +1414,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return binding;
     }
 
+    @SuppressWarnings("rawtypes")
     private void removeBindings(MetaBinding bindingDef) {
         removeBindingInModel(bindingDef);
         List<Binding> establishedBindings = bindingsMap.get(bindingDef);
@@ -1412,6 +1426,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         }
     }
 
+    @SuppressWarnings("rawtypes")
     private void removeBinding(Binding binding) {
         BindingGroup group = bindingToGroup.remove(binding);
         // It may happen that binding.bind() fails. Binding may
@@ -1424,6 +1439,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
     }
 
     private void removeBindingInModel(MetaBinding bindingDef) {
+        @SuppressWarnings("rawtypes")
         Binding binding = modelBindings.remove(bindingDef);
         if (binding != null) {
             removeBinding(binding);
@@ -1462,17 +1478,17 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
     }
 
     @Override
-    public Class getBindingGroupClass() {
+    public Class<BindingGroup> getBindingGroupClass() {
         return BindingGroup.class;
     }
 
     @Override
-    public Class getConverterClass() {
+    public Class<Converter> getConverterClass() {
         return Converter.class;
     }
 
     @Override
-    public Class getValidatorClass() {
+    public Class<Validator> getValidatorClass() {
         return Validator.class;
     }
 
@@ -1512,11 +1528,13 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         }
 
         @Override
+        @SuppressWarnings("rawtypes")
         public void establishUpdatedBindings(RADComponent metacomp, boolean recursive, Map map, boolean inModel) {
             BindingDesignSupportImpl.this.establishUpdatedBindings(metacomp, recursive, map, group, inModel);
         }
 
         @Override
+        @SuppressWarnings("rawtypes")
         public void establishOneOffBindings(RADComponent metacomp, boolean recursive, Map map) {
             BindingDesignSupportImpl.establishOneOffBindings(metacomp, recursive, map, group);
         }
