@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.github.oyarzun</groupId>
+    <artifactId>nb-form-binding</artifactId>
+    <version>1.2.1</version>
+    <packaging>nbm</packaging>
+
+    <name>Beans Binding Support for Form Editor</name>
+    <description>Beans Binding provides a visual support for keeping two JavaBeans properties synchronzied.</description>
+
+    <url>https://github.com/oyarzun/nb-form-binding</url>
+
+    <developers>
+        <developer>
+          <name>Jan Stola</name>
+          <roles>
+            <role>architect</role>
+            <role>developer</role>
+          </roles>
+        </developer>
+        <developer>
+          <name>Tomas Pavek</name>
+          <roles>
+            <role>architect</role>
+            <role>developer</role>
+          </roles>
+        </developer>
+        <developer>
+          <id>oyarzun</id>
+          <name>Christian Oyarzun</name>
+          <email>oyarzun@apache.org</email>
+          <url>https://github.com/oyarzun</url>
+          <roles>
+            <role>maintainer</role>
+          </roles>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/oyarzun/nb-form-binding.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/oyarzun/nb-form-binding.git</developerConnection>
+        <url>https://github.com/oyarzun/nb-form-binding</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <distributionManagement>
+        <snapshotRepository>
+            <id>oss.sonatype.org</id>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+        </snapshotRepository>
+        <repository>
+            <id>oss.sonatype.org</id>
+            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+        </repository>
+    </distributionManagement>
+
+    <licenses>
+        <license>
+            <name>NetBeans CDDL/GPL</name>
+            <url>https://github.com/oyarzun/nb-form-binding/blob/master/LICENSE</url>
+        </license>
+    </licenses>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <netbeans.version>RELEASE300</netbeans.version>
+    </properties>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.netbeans.utilities</groupId>
+                <artifactId>nbm-maven-plugin</artifactId>
+                <version>14.5</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <codeNameBase>org.netbeans.modules.form.binding</codeNameBase>
+                    <verifyRuntime>warn</verifyRuntime>
+                    <publicPackages>
+                      <publicPackage>org.jdesktop.beansbinding</publicPackage>
+                      <publicPackage>org.jdesktop.beansbinding.ext</publicPackage>
+                      <publicPackage>org.jdesktop.el</publicPackage>
+                      <publicPackage>org.jdesktop.el.impl</publicPackage>
+                      <publicPackage>org.jdesktop.el.impl.*</publicPackage>
+                      <publicPackage>org.jdesktop.observablecollections</publicPackage>
+                      <publicPackage>org.jdesktop.swingbinding</publicPackage>
+                      <publicPackage>org.jdesktop.swingbinding.*</publicPackage>
+                    </publicPackages>
+                    <nbm>
+                        <dependencies>
+                            <dependency>
+                                <id>org.netbeans.modules:org-netbeans-modules-form</id>
+                                <type>spec</type>
+                                <explicitValue>1.90.0</explicitValue>
+                            </dependency>
+                            <dependency>
+                                <id>org.netbeans.modules:org-netbeans-modules-form-nb</id>
+                                <type>spec</type>
+                                <explicitValue>0.51.0</explicitValue>
+                            </dependency>
+                        </dependencies>
+                    </nbm>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.15.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <archive>
+                        <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    <dependencies>
+        <dependency>
+            <groupId>org.jdesktop</groupId>
+            <artifactId>beansbinding</artifactId>
+            <version>1.2.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-api-annotations-common</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-java-source-base</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-modules-project-libraries</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.netbeans.api</groupId>
+          <artifactId>org-netbeans-api-java-classpath</artifactId>
+          <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.netbeans.api</groupId>
+          <artifactId>org-openide-filesystems</artifactId>
+          <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-util</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-util-ui</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-nodes</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.modules</groupId>
+            <artifactId>org-netbeans-modules-form</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.netbeans.modules</groupId>
+            <artifactId>org-netbeans-modules-form-nb</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,10 @@
+org.netbeans.modules.form.**
+org.netbeans.beaninfo.editors.*
+org.netbeans.modules.i18n.form.*
+org.netbeans.lib.awtextra.*
+org.openide.explorer.propertysheet.editors.*
+org.openide.windows.WindowManager
+org.jdesktop.beansbinding.*
+org.jdesktop.layout.*
+javafx.**
+
