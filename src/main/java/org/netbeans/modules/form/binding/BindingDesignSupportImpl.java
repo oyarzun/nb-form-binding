@@ -254,6 +254,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return descs;
     }
 
+    @SuppressWarnings("unchecked")
     private List<BindingDescriptor>[] getBindingDescriptors(TypeHelper type, BeanDescriptor beanDescriptor, boolean includeReadOnly) {
         Class<?> beanClass = beanDescriptor.getBeanClass();
         List<BindingDescriptor> bindingList = new LinkedList<>();
@@ -1166,6 +1167,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         }
     }
 
+    @SuppressWarnings("unchecked")
     private static Binding createBinding0(MetaBinding bindingDef, Object source, Object target, BindingGroup group) {
         String name = null;
         if (bindingDef.isNameSpecified()) {
@@ -1323,10 +1325,12 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         return binding;
     }
 
+    @SuppressWarnings("unchecked")
     private static Binding createBinding(MetaBinding bindingDef,
                                          Object source, Object target,
                                          BindingGroup group,
                                          Map<Binding,BindingGroup> bindingToGroup) {
+        @SuppressWarnings("unchecked")
         Binding<Object,Object,Object,Object> binding = (Binding<Object,Object,Object,Object>)createBinding0(bindingDef, source, target, group);
         if (bindingDef.isNullValueSpecified()) {
             BindingProperty prop = bindingDef.getTarget().getBindingProperty(bindingDef.getTargetPath());
