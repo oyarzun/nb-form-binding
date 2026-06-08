@@ -109,11 +109,11 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
     private FormModel formModel;
 
     /** Realizations of bindings among replicated components. */
-    private Map<MetaBinding, List<Binding>> bindingsMap = new HashMap<MetaBinding, List<Binding>>();
+    private Map<MetaBinding, List<Binding>> bindingsMap = new HashMap<>();
     /** Realizations of bindings among metacomponents. */
-    private Map<MetaBinding, Binding> modelBindings = new HashMap<MetaBinding, Binding>();
+    private Map<MetaBinding, Binding> modelBindings = new HashMap<>();
     /** Binding to BindingGroup mapping. */
-    private Map<Binding, BindingGroup> bindingToGroup = new HashMap<Binding, BindingGroup>();
+    private Map<Binding, BindingGroup> bindingToGroup = new HashMap<>();
     /** Binding group for reference instances in metacomponents. */
     private BindingGroup bindingGroup;
 
@@ -256,10 +256,10 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
 
     private List<BindingDescriptor>[] getBindingDescriptors(TypeHelper type, BeanDescriptor beanDescriptor, boolean includeReadOnly) {
         Class<?> beanClass = beanDescriptor.getBeanClass();
-        List<BindingDescriptor> bindingList = new LinkedList<BindingDescriptor>();
-        List<BindingDescriptor> prefList = new LinkedList<BindingDescriptor>();
-        List<BindingDescriptor> observableList = new LinkedList<BindingDescriptor>();
-        List<BindingDescriptor> nonObservableList = new LinkedList<BindingDescriptor>();
+        List<BindingDescriptor> bindingList = new LinkedList<>();
+        List<BindingDescriptor> prefList = new LinkedList<>();
+        List<BindingDescriptor> observableList = new LinkedList<>();
+        List<BindingDescriptor> nonObservableList = new LinkedList<>();
         List<BindingDescriptor> list;
         Object[] propsCats = FormUtils.getPropertiesCategoryClsf(beanClass, beanDescriptor);
         PropertyDescriptor[] pds;
@@ -270,7 +270,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
             pds = new PropertyDescriptor[0];
         }
         List<PropertyDescriptor> specialPds = getSpecialBindingDescriptors(beanClass);
-        Map<String,PropertyDescriptor> pathToDesc = new HashMap<String,PropertyDescriptor>();
+        Map<String,PropertyDescriptor> pathToDesc = new HashMap<>();
         if (Utilities.isMac()) {
             try {
                 for (PropertyDescriptor pd : FormUtils.getBeanInfo(beanClass, Introspector.IGNORE_ALL_BEANINFO).getPropertyDescriptors()) {
@@ -288,7 +288,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
                 pathToDesc.remove(pd.getName());
             }
         }
-        List<PropertyDescriptor> allPds = new LinkedList<PropertyDescriptor>(specialPds);
+        List<PropertyDescriptor> allPds = new LinkedList<>(specialPds);
         allPds.addAll(pathToDesc.values());
         int count = 0;
         for (PropertyDescriptor pd : allPds) {
@@ -361,7 +361,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
     @Override
     public List<BindingDescriptor> getAllBindingDescriptors(TypeHelper type) {
         List<BindingDescriptor>[] descs = getBindingDescriptors(type);
-        List<BindingDescriptor> list = new LinkedList<BindingDescriptor>();
+        List<BindingDescriptor> list = new LinkedList<>();
         for (int i=0; i<descs.length; i++ ){
             list.addAll(descs[i]);
         }
@@ -382,7 +382,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
         if (type.getType() == null) {
             FileObject fileInProject = FormEditor.getFormDataObject(formModel).getPrimaryFile();
             ClassPath cp = ClassPath.getClassPath(fileInProject, ClassPath.SOURCE);
-            final List<BindingDescriptor> types = new LinkedList<BindingDescriptor>();
+            final List<BindingDescriptor> types = new LinkedList<>();
             final String[] superClass = new String[1];
             superClass[0] = type.getName();
             do {
@@ -506,7 +506,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
                     maps[i].put(path, descriptor);
                 }
                 for (int i=0; i<3; i++) {
-                    list[i] = new LinkedList<BindingDescriptor>(maps[i].values());
+                    list[i] = new LinkedList<>(maps[i].values());
                 }
             } catch (Exception ex) {
                 Logger.getLogger(getClass().getName()).log(Level.INFO, ex.getMessage(), ex);
@@ -532,7 +532,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
                 if (tree.getKind() == Tree.Kind.PARAMETERIZED_TYPE) {
                     List<? extends Tree> params = ((ParameterizedTypeTree)tree).getTypeArguments();
                     List<? extends TypeParameterElement> elems = tel.getTypeParameters();
-                    map = new HashMap<String,TypeHelper>();
+                    map = new HashMap<>();
                     for (int i=0; i<params.size() && i<elems.size(); i++) {
                         Tree param = params.get(0);
                         TypeHelper paramType = treeToType(cc, param, model);
@@ -555,7 +555,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
     }
 
     private static Map<String,BindingDescriptor> listToMap(List<BindingDescriptor> list) {
-        Map<String,BindingDescriptor> map = new TreeMap<String,BindingDescriptor>();
+        Map<String,BindingDescriptor> map = new TreeMap<>();
         for (BindingDescriptor descriptor : list) {
             String path = descriptor.getPath();
             map.put(path, descriptor);
@@ -580,7 +580,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
                 try {
                     TypeHelper elemType = determineTypeParameter(comp);
                     if (elemType != null) {
-                        newMap = new HashMap<String,TypeHelper>();
+                        newMap = new HashMap<>();
                         newMap.put(clazz.getTypeParameters()[0].getName(), elemType);
                     }
                 } catch (Exception ex) {
@@ -673,7 +673,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
                         String type = (String)value;
                         if (type.startsWith("<")) { // NOI18N
                             type = type.substring(1, type.length()-1);
-                            Map<String,TypeHelper> newMap = new HashMap<String,TypeHelper>();
+                            Map<String,TypeHelper> newMap = new HashMap<>();
                             try {
                                 Class elemType = ClassPathUtils.loadClass(type, FormEditor.getFormDataObject(comp.getFormModel()).getFormFile());
                                 newMap.put(clazz.getTypeParameters()[0].getName(), new TypeHelper(elemType));
@@ -756,7 +756,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
      */
     private static String[] parsePath(String path) {
         if (path == null) return new String[0];
-        List<String> pathItems = new LinkedList<String>();
+        List<String> pathItems = new LinkedList<>();
         int index;
         while ((index = path.indexOf('.')) != -1) {
             pathItems.add(path.substring(0,index));
@@ -827,7 +827,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
             MetaBinding bindingDef = bProp.getValue();
             if (bindingDef != null) {
                 if (col == null)
-                    col = new LinkedList<MetaBinding>();
+                    col = new LinkedList<>();
                 col.add(bindingDef);
             }
         }
@@ -875,7 +875,7 @@ public class BindingDesignSupportImpl implements BindingDesignSupport {
                 }
             }
             else {
-                establishedBindings = new LinkedList<Binding>();
+                establishedBindings = new LinkedList<>();
                 bindingsMap.put(bindingDef, establishedBindings);
             }
             establishedBindings.add(createBinding(bindingDef, source, target, group, bindingToGroup));
